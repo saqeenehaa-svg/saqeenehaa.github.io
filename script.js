@@ -77,8 +77,14 @@ document.body.addEventListener('click', function(event) {
   }
 });
 
+song.addEventListener('ended', function() {
+  gallery.classList.add('animasi-berhenti');
+  ucapan.classList.add('animasi-berhenti');
+});
+
+
 song.addEventListener('loadmetadata', function() {
-    const durasiLagu = lagu.duration;
+    const durasiLagu = song.duration;
     gallery.style.animationDuration = `${durasiLagu}s`;
     ucapan.style.animationDuration = `${durasiLagu}s`;
 })
