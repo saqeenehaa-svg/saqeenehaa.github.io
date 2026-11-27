@@ -10,6 +10,7 @@ const container = document.querySelector('.container');
 const line = document.querySelector('#line');
 const garis = document.querySelector('.garis');
 const gallery = document.querySelector('.gallery');
+const ucapan = document.querySelector('.ucapan');
 
 icon.addEventListener('click', function() {
     container.style.display = 'flex'
@@ -56,13 +57,20 @@ song.addEventListener('play', function() {
     gallery.style.display = 'inherit';
     gallery.style.zIndex = '9999';
     gallery.classList.remove('animasi-berhenti');
+
+    ucapan.style.display = 'inherit';
+    ucapan.style.zIndex = '9999';
+    ucapan.classList.remove('animasi-berhenti');
+
 });
 
 song.addEventListener('pause', function() {
     gallery.classList.add('animasi-berhenti');
+    ucapan.classList.add('animasi-berhenti');
 })
 
 song.addEventListener('loadmetadata', function() {
     const durasiLagu = lagu.duration;
     gallery.style.animationDuration = `${durasiLagu}s`;
+    ucapan.style.animationDuration = `${durasiLagu}s`;
 })

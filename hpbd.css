@@ -82,7 +82,7 @@ text {
 
 .gallery {
     gap: 10px;
-    animation: turun 20s linear infinite normal;
+    animation: turun 25s linear infinite normal;
     animation-play-state: running
 }
 
@@ -95,10 +95,23 @@ text {
     margin-top: 20px;
 }
 
+#text {
+    display: none;
+}
+
+.ucapan {
+    width: 50vw;
+    background-image: url(pexels-thefullonmonet-28380286.jpg);
+    padding: 10px;
+    margin-bottom: 100px;
+    animation: turun 30s linear infinite normal;
+    animation-play-state: running
+}
+
 @keyframes turun {
     from {
         opacity: 1;
-        transform: translate(0, -30vh);
+        transform: translate(0, -100vh);
     }
 
     to {
