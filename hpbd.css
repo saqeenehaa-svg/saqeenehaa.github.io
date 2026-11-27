@@ -82,7 +82,7 @@ text {
 
 .gallery {
     gap: 10px;
-    animation: turun 25s linear infinite normal;
+    animation: turun 30s linear infinite normal;
     animation-play-state: running
 }
 

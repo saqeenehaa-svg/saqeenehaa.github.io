@@ -41,6 +41,7 @@ icon.addEventListener('click', function() {
     cake.style.width = 'auto';
     cake.style.marginBottom = '50px';
     
+    
     document.body.style.backgroundColor = '#F5EEDD';
 });
 
@@ -61,13 +62,20 @@ song.addEventListener('play', function() {
     ucapan.style.display = 'inherit';
     ucapan.style.zIndex = '9999';
     ucapan.classList.remove('animasi-berhenti');
-
 });
 
-song.addEventListener('pause', function() {
-    gallery.classList.add('animasi-berhenti');
-    ucapan.classList.add('animasi-berhenti');
-})
+document.body.addEventListener('click', function(event) {
+  if (event.target === song || song.contains(event.target)) return;
+
+  gallery.classList.toggle('animasi-berhenti');
+  ucapan.classList.toggle('animasi-berhenti');
+
+  if (gallery.classList.contains('animasi-berhenti')) {
+    song.pause();
+  } else {
+    song.play();
+  }
+});
 
 song.addEventListener('loadmetadata', function() {
     const durasiLagu = lagu.duration;
